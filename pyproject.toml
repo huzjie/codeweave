@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-api = ["fastapi>=0.110.0", "uvicorn[standard]>=0.29.0", "pydantic>=2.6.0"]
+api = ["fastapi>=0.110.0", "uvicorn[standard]>=0.52.4", "pydantic>=2.6.0"]
 ws = ["websocket-client>=1.7.0"]
 test = ["pytest>=8.0.0"]
 

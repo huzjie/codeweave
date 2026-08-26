@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeweave"
+version = "1.0.0"
+description = "CRDT-powered concurrent multi-agent coding platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "codeweave contributors" }]
+keywords = ["crdt", "multi-agent", "coding", "collaboration", "ai-agent", "concurrent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110.0", "uvicorn[standard]>=0.29.0", "pydantic>=2.6.0"]
+ws = ["websocket-client>=1.7.0"]
+test = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["codeweave*"]
+
+[project.scripts]
+codeweave = "codeweave.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

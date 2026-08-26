@@ -1,0 +1,15 @@
+{
+  "name": "@codeweave/sdk",
+  "version": "1.0.0",
+  "description": "codeweave control plane TypeScript SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  repository: codeweave
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests:
+    memory: 64Mi
+    cpu: 100m
+  limits:
+    memory: 512Mi
+    cpu: "1"
+
+env:
+  OPENAI_API_KEY: ""
+  DEEPSEEK_API_KEY: ""
+  QWEN_API_KEY: ""

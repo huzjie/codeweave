@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codeweave
+  labels:
+    app: codeweave
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: codeweave
+  template:
+    metadata:
+      labels:
+        app: codeweave
+    spec:
+      containers:
+        - name: codeweave
+          image: codeweave:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: codeweave-secrets
+                  key: openai-api-key
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "1"

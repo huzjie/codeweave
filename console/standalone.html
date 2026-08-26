@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>codeweave 控制台（静态演示）</title>
+<style>
+:root{--bg:#0f1117;--panel:#171a23;--p2:#1e222e;--bd:#2a2f3d;--tx:#e6e8ef;--mut:#8b93a7;--acc:#6366f1}
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--tx)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--bd)}
+.logo{font-weight:700;font-size:18px}.sub{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:12px;padding:12px;height:calc(100vh - 54px)}
+.side{background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto}
+.side h3{font-size:13px;color:var(--mut);margin:0 0 8px}
+.side li{list-style:none;padding:6px 8px;border-radius:6px;font-size:13px;color:var(--mut);cursor:pointer}
+.side li:hover{background:var(--p2);color:var(--tx)}
+.main{display:flex;flex-direction:column;gap:12px}
+.card{flex:1;background:var(--panel);border:1px solid var(--bd);border-radius:8px;padding:14px}
+.card h3{margin:0 0 10px;font-size:14px}
+pre{background:var(--p2);border-radius:6px;padding:12px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.btn{padding:8px 16px;background:var(--acc);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px}
+input{width:100%;padding:8px;background:var(--p2);border:1px solid var(--bd);border-radius:6px;color:var(--tx);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">codeweave</span><span class="sub">CRDT 多智能体并发编码控制台 · 静态演示</span></div>
+<div class="grid">
+  <div class="side"><h3>架构概览</h3><ul id="tree"></ul></div>
+  <div class="main">
+    <div class="card"><h3>CRDT 内核（离线可跑）</h3><pre id="crdt"></pre></div>
+    <div class="card"><h3>多智能体并发</h3><input id="task" placeholder="例如：实现一个 API 服务" /><button class="btn" onclick="run()">并发生成</button><pre id="out"></pre></div>
+  </div>
+</div>
+<script>
+const tree=['codeweave/','  crdt/  RGA·版本向量·OR-Map','  doc/  diff·editor·cursor','  workspace/  vfs·file·snapshot','  agents/  providers·planner·executor','  conflict/  detect·resolve','  sync/  protocol·transport','  api/  FastAPI·stdlib fallback','  cli/  main','sdk/  python·typescript','console/  react','deploy/  docker·k8s·helm','docs/  完整文档','tests/  单元测试'];
+document.getElementById('tree').innerHTML=tree.map(t=>'<li>'+t+'</li>').join('');
+async function run(){
+  const task=document.getElementById('task').value||'实现一个 API 服务';
+  try{
+    const r=await fetch('/api/agents/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,provider:'mock'})});
+    const d=await r.json();document.getElementById('out').textContent=d.text||d.error;
+  }catch(e){document.getElementById('out').textContent='(离线演示：请启动控制面后体验实时调用)';}
+}
+</script>
+</body>
+</html>
